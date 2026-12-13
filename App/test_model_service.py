@@ -39,7 +39,7 @@ class ChurnModelServiceTests(unittest.TestCase):
         self.assertIn(prediction.prediction, ("Churn", "No churn"))
         self.assertGreaterEqual(prediction.churn_probability, 0.0)
         self.assertLessEqual(prediction.churn_probability, 1.0)
-        self.assertEqual(prediction.threshold, 0.33)
+        self.assertEqual(prediction.threshold, 0.53)
 
 
 if __name__ == "__main__":

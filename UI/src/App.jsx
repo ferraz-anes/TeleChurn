@@ -124,7 +124,7 @@ function Overview({ onNewPrediction }) {
         <div className="snapshot-icon"><Icon name="spark" size={18} /></div>
         <div>
           <strong>Evaluation snapshot</strong>
-          <span>Held-out test set · 1,409 customers · validation-selected threshold 0.33</span>
+          <span>Held-out test set · 1,409 customers · cross-validation-selected threshold 0.53</span>
         </div>
         <span className="snapshot-badge"><span /> Test results</span>
       </div>
@@ -139,21 +139,21 @@ function Overview({ onNewPrediction }) {
         />
         <MetricCard
           label="Churn recall"
-          value="73.8%"
-          detail="276 of 374 churners caught"
+          value="71.4%"
+          detail="267 of 374 churners caught"
           icon="users"
           tone="blue"
         />
         <MetricCard
           label="Churn precision"
-          value="54.9%"
-          detail="276 of 503 flagged customers"
+          value="56.4%"
+          detail="267 of 473 flagged customers"
           icon="predict"
           tone="green"
         />
         <MetricCard
           label="F1 score"
-          value="0.629"
+          value="0.630"
           detail="Precision and recall balance"
           icon="spark"
           tone="orange"
@@ -167,7 +167,7 @@ function Overview({ onNewPrediction }) {
               <h2>Prediction breakdown</h2>
               <p>How predictions compared with actual outcomes</p>
             </div>
-            <span className="quiet-tag">Threshold 0.33</span>
+            <span className="quiet-tag">Threshold 0.53</span>
           </div>
           <div className="matrix-wrap">
             <div className="matrix-axis-label">PREDICTED</div>
@@ -177,23 +177,23 @@ function Overview({ onNewPrediction }) {
               <div className="matrix-col-label">Churn</div>
               <div className="matrix-row-label">Actual<br />no churn</div>
               <div className="matrix-cell correct">
-                <strong>808</strong><span>Correctly retained</span>
+                <strong>829</strong><span>Correctly retained</span>
               </div>
               <div className="matrix-cell missed">
-                <strong>227</strong><span>False alarms</span>
+                <strong>206</strong><span>False alarms</span>
               </div>
               <div className="matrix-row-label">Actual<br />churn</div>
               <div className="matrix-cell missed">
-                <strong>98</strong><span>Missed churners</span>
+                <strong>107</strong><span>Missed churners</span>
               </div>
               <div className="matrix-cell caught">
-                <strong>276</strong><span>Churners caught</span>
+                <strong>267</strong><span>Churners caught</span>
               </div>
             </div>
           </div>
           <div className="panel-footnote">
             <Icon name="clock" size={15} />
-            Compared with 0.50, threshold 0.33 catches more churners but flags more non-churners.
+            Compared with 0.50, threshold 0.53 balances validation F1 and recall.
           </div>
         </article>
 
@@ -217,7 +217,7 @@ function Overview({ onNewPrediction }) {
             <div className="focus-icon"><Icon name="users" size={17} /></div>
             <div>
               <strong>Room to improve churn detection</strong>
-              <p>98 of 374 churners were missed; 227 non-churners were flagged.</p>
+              <p>107 of 374 churners were missed; 206 non-churners were flagged.</p>
             </div>
           </div>
           <button className="text-button" onClick={onNewPrediction}>
@@ -490,16 +490,16 @@ function ModelPerformance() {
         <span className="quiet-tag">Held-out test set</span>
       </section>
       <section className="metrics-grid performance-metrics">
-        <MetricCard label="Accuracy" value="76.9%" detail="1,084 correct predictions" icon="overview" tone="blue" />
-        <MetricCard label="Precision · churn" value="54.9%" detail="503 predicted churners" icon="predict" tone="green" />
-        <MetricCard label="Recall · churn" value="73.8%" detail="276 of 374 actual churners caught" icon="users" tone="orange" />
-        <MetricCard label="F1 · churn" value="0.629" detail="Harmonic mean of precision and recall" icon="spark" tone="violet" />
+        <MetricCard label="Accuracy" value="77.8%" detail="1,096 correct predictions" icon="overview" tone="blue" />
+        <MetricCard label="Precision · churn" value="56.4%" detail="473 predicted churners" icon="predict" tone="green" />
+        <MetricCard label="Recall · churn" value="71.4%" detail="267 of 374 actual churners caught" icon="users" tone="orange" />
+        <MetricCard label="F1 · churn" value="0.630" detail="Harmonic mean of precision and recall" icon="spark" tone="violet" />
       </section>
       <section className="panel performance-detail">
         <div className="panel-heading">
           <div>
             <h2>Classification report</h2>
-            <p>Threshold 0.33 · 1,409 test customers</p>
+            <p>Threshold 0.53 · 1,409 test customers</p>
           </div>
           <span className="quiet-tag">Logistic Regression</span>
         </div>
@@ -510,7 +510,7 @@ function ModelPerformance() {
             </thead>
             <tbody>
               <tr><th>No churn</th><td>0.89</td><td>0.78</td><td>0.83</td><td>1,035</td></tr>
-              <tr><th>Churn</th><td>0.55</td><td>0.74</td><td>0.63</td><td>374</td></tr>
+              <tr><th>Churn</th><td>0.56</td><td>0.71</td><td>0.63</td><td>374</td></tr>
               <tr className="summary-row"><th>Macro average</th><td>0.72</td><td>0.76</td><td>0.73</td><td>1,409</td></tr>
               <tr className="summary-row"><th>Weighted average</th><td>0.80</td><td>0.77</td><td>0.78</td><td>1,409</td></tr>
             </tbody>

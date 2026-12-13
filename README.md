@@ -66,18 +66,19 @@ threshold tuning was performed only on training-validation data.
 
 | <sub>Metric</sub> | <sub>Result</sub> | <sub>What it means</sub> |
 |:---|---:|---|
-| Threshold | **0.33** | Favors recall over precision |
-| ROC AUC | **0.846** | Strong class ranking ability |
-| Churn precision | **54.9%** | 276 of 503 churn predictions were correct |
-| Churn recall | **73.8%** | 276 of 374 churners were identified |
-| Churn F1 | **0.629** | Balance between precision and recall |
+| Threshold | **0.53** | Balances validation F1 and recall |
+| Accuracy | **77.8%** | 1,096 of 1,409 test customers correct |
+| ROC AUC | **0.8465** | Strong class ranking ability |
+| Churn precision | **56.4%** | 267 of 473 churn predictions were correct |
+| Churn recall | **71.4%** | 267 of 374 churners were identified |
+| Churn F1 | **0.6305** | Balance between precision and recall |
 
 </div>
 
 <details>
-<summary><strong>Why use a 0.33 threshold?</strong></summary>
+<summary><strong>Why use a 0.53 threshold?</strong></summary>
 
-I tested thresholds from **0.10 to 0.90**, selecting the threshold that
+I tested thresholds from **0.05 to 0.95**, selecting the threshold that
 maximized churn F1 on validation data, with recall used as a tie-breaker.
 
 - Lower thresholds catch more likely churners.
