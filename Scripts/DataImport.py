@@ -1,11 +1,15 @@
 import kagglehub
-import pandas as pd
 import shutil
 import os
 
 path = kagglehub.dataset_download("blastchar/telco-customer-churn")
 
-output_path = "../Data/Raw/RawDataset.csv"
+output_path = os.path.join(
+    os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+    "data",
+    "Raw",
+    "RawDataset.csv",
+)
 
 os.makedirs(os.path.dirname(output_path), exist_ok=True)
 

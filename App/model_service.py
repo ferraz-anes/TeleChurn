@@ -2,20 +2,30 @@ from pathlib import Path
 
 import joblib
 import pandas as pd
-from sklearn.preprocessing import StandardScaler
 
 from App.schemas import CustomerProfile, PredictionResponse
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 MODEL_PATH = PROJECT_ROOT / "Models" / "logistic_regression.joblib"
-TRAINING_FEATURES_PATH = PROJECT_ROOT / "data" / "Processed" / "X_train_encoded.csv"
 
 SCALED_COLUMNS = [
     "numerical__tenure",
     "numerical__MonthlyCharges",
     "numerical__TotalCharges",
 ]
+
+SCALER_MEANS = {
+    "numerical__tenure": 32.4850905218317,
+    "numerical__MonthlyCharges": 64.9299609513665,
+    "numerical__TotalCharges": 2299.33468228612,
+}
+
+SCALER_SCALES = {
+    "numerical__tenure": 24.5665630153881,
+    "numerical__MonthlyCharges": 30.1354305760066,
+    "numerical__TotalCharges": 2279.00199649614,
+}
 
 BINARY_COLUMNS = {
     "partner": "binary__Partner",
@@ -54,15 +64,9 @@ class ChurnModelService:
     def __init__(
         self,
         model_path: Path = MODEL_PATH,
-        training_features_path: Path = TRAINING_FEATURES_PATH,
     ) -> None:
         if not model_path.is_file():
             raise FileNotFoundError(f"Trained model artifact not found: {model_path}")
-        if not training_features_path.is_file():
-            raise FileNotFoundError(
-                f"Training feature data not found: {training_features_path}"
-            )
-
         bundle = joblib.load(model_path)
         self.model = bundle["model"]
         self.feature_columns = list(bundle["feature_columns"])
@@ -73,15 +77,8 @@ class ChurnModelService:
         if not 0.0 < self.threshold < 1.0:
             raise ValueError("The saved model threshold must be between 0 and 1.")
 
-        training_features = pd.read_csv(training_features_path)
-        if set(training_features.columns) != set(self.feature_columns):
-            raise ValueError(
-                "Training feature columns do not match the saved model's feature schema."
-            )
         if not set(SCALED_COLUMNS).issubset(self.feature_columns):
             raise ValueError("The saved model is missing expected numeric features.")
-
-        self.input_scaler = StandardScaler().fit(training_features[SCALED_COLUMNS])
 
     def prepare_features(self, profile: CustomerProfile) -> pd.DataFrame:
         values: dict[str, float] = {
@@ -146,9 +143,10 @@ class ChurnModelService:
             [{column: values[column] for column in self.feature_columns}],
             columns=self.feature_columns,
         )
-        features.loc[:, SCALED_COLUMNS] = self.input_scaler.transform(
-            features[SCALED_COLUMNS]
-        )
+        for column in SCALED_COLUMNS:
+            features[column] = (
+                features[column] - SCALER_MEANS[column]
+            ) / SCALER_SCALES[column]
         return features
 
     def predict(self, profile: CustomerProfile) -> PredictionResponse:
