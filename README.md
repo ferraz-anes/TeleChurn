@@ -97,6 +97,13 @@ data/                Local-only dataset location
 
 ## License
 
-The repository license, if present, applies to source code created for this
-project and not to the original dataset or data-derived files. Confirm the
-dataset terms at the Kaggle source before redistribution or reuse.
+The source code is licensed under the
+[PolyForm Noncommercial License 1.0.0](LICENSE). It permits noncommercial use,
+personal study, research, educational use, and making changes for permitted
+purposes. Commercial use requires separate permission from the copyright
+holder.
+
+This license applies to source code created for this project. It does not apply
+to the Kaggle dataset or data-derived files, which are not distributed in this
+repository. Confirm the dataset terms at the Kaggle source before redistribution
+or reuse.
