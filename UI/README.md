@@ -22,8 +22,9 @@ npm run dev
 Vite forwards `/api` requests to `http://127.0.0.1:8000`. The API health check
 is available at `/api/health`, and interactive API documentation is at `/docs`.
 
-The backend expects `Models/logistic_regression.joblib` and the training
-features in `data/Processed/X_train_encoded.csv`. The encoded training data is
-used to reproduce the scaler fit in preprocessing; keep it alongside the model
-artifact. For a separately hosted frontend, set `VITE_API_BASE_URL` to the API
-origin and configure `CORS_ORIGINS` for that frontend origin.
+The backend expects `Models/logistic_regression.joblib`. Numeric scaler
+parameters are embedded in `App/model_service.py`, so the API does not require
+the restricted source or processed CSV files.
+
+For a separately hosted frontend, set `VITE_API_BASE_URL` to the API origin
+and configure `CORS_ORIGINS` for that frontend origin.

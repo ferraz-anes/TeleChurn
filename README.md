@@ -15,6 +15,24 @@ use or real customer decision-making.
 - A React/Vite frontend for submitting customer profiles.
 - Unit tests for feature preparation and model loading.
 
+## Model result
+
+The logistic-regression baseline is evaluated on a held-out test partition.
+Threshold tuning is performed only on training-validation data:
+
+| Metric | Result |
+|---|---:|
+| Selected threshold | 0.33 |
+| Validation F1 (churn) | 0.647 |
+| Test precision (churn) | 0.549 |
+| Test recall (churn) | 0.738 |
+| Test F1 (churn) | 0.629 |
+| Test ROC AUC | 0.846 |
+
+The lower threshold favors recall over precision, so it is useful for an
+intervention-oriented churn workflow but would require a cost review before
+real-world deployment.
+
 ## EDA and preprocessing
 
 The EDA examines data quality, feature distributions, class balance, and
