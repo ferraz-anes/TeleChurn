@@ -565,8 +565,8 @@ function App() {
     <div className="app-shell">
       <aside className="sidebar">
         <a className="brand" href="#" onClick={(event) => { event.preventDefault(); setActiveView('overview') }}>
-          <span className="brand-mark"><Icon name="spark" size={19} /></span>
-          <span className="brand-copy"><strong>Pulse</strong><small>RETENTION INTELLIGENCE</small></span>
+          <img className="brand-mark" src="/logo.png" alt="" />
+          <span className="brand-copy"><strong>TeleChurn</strong><small>CUSTOMER INTELLIGENCE</small></span>
         </a>
         <div className="nav-caption">WORKSPACE</div>
         <nav className="main-nav" aria-label="Main navigation">
@@ -613,7 +613,7 @@ function App() {
           {activeView === 'predict' && <Prediction form={form} setForm={setForm} apiStatus={apiStatus} />}
           {activeView === 'model' && <ModelPerformance />}
           <footer className="page-footer">
-            <span>Pulse <span className="footer-dot">·</span> Churn intelligence</span>
+            <span>TeleChurn <span className="footer-dot">·</span> Customer intelligence</span>
             <span>FastAPI · scikit-learn</span>
           </footer>
         </div>

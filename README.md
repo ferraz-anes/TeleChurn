@@ -1,75 +1,134 @@
-# Customer Churn EDA and Model Practice Project
+<div align="center">
+  <img src="./Assets/logo.png" alt="TeleChurn logo" width="520">
 
-This is a small personal practice project covering exploratory data analysis,
-data preprocessing, feature engineering, and a simple customer-churn
-prediction API. It is intended for learning and demonstration, not production
-use or real customer decision-making.
+  # TeleChurn
 
-## Project overview
+  **EDA · preprocessing · machine learning · FastAPI · React**
 
-- Exploratory data analysis for customer churn patterns.
-- Data cleaning, encoding, scaling, and train/test splitting.
-- Feature engineering for tenure, contract, internet, and protective services.
-- Logistic-regression training and threshold experiments.
-- A FastAPI backend for churn predictions.
-- A React/Vite frontend for submitting customer profiles.
-- Unit tests for feature preparation and model loading.
+  [![CI](https://github.com/ferraz-anes/TeleChurn/actions/workflows/ci.yml/badge.svg)](https://github.com/ferraz-anes/TeleChurn/actions/workflows/ci.yml)
+  [![License](https://img.shields.io/badge/license-PolyForm%20NC-blueviolet)](LICENSE)
+  [![Python](https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white)](requirements.txt)
+  [![React](https://img.shields.io/badge/react-19-61DAFB?logo=react&logoColor=20232A)](UI/package.json)
 
-## Model result
+</div>
 
-The logistic-regression baseline is evaluated on a held-out test partition.
-Threshold tuning is performed only on training-validation data:
+---
 
-| Metric | Result |
-|---|---:|
-| Selected threshold | 0.33 |
-| Validation F1 (churn) | 0.647 |
-| Test precision (churn) | 0.549 |
-| Test recall (churn) | 0.738 |
-| Test F1 (churn) | 0.629 |
-| Test ROC AUC | 0.846 |
+## About this project
 
-The lower threshold favors recall over precision, so it is useful for an
-intervention-oriented churn workflow but would require a cost review before
-real-world deployment.
+TeleChurn is a small practice project demonstrating an end-to-end customer
+churn workflow. I explored the data, prepared and engineered features, trained
+and evaluated a logistic regression model, tuned a classification threshold,
+and deployed the result through FastAPI and a React/Vite dashboard.
 
-## EDA and preprocessing
+> [!NOTE]
+> This repository is for learning and demonstration. It is not intended for
+> real-world customer decisions or production use.
 
-The EDA examines data quality, feature distributions, class balance, and
-relationships between customer attributes and churn. The preprocessing
-pipeline handles missing or non-numeric values, removes the identifier and
-low-signal fields, splits the data into training and test partitions, encodes
-categorical features, and applies scaling fitted only on training data.
+<details open>
+<summary><strong>Explore the workflow</strong></summary>
 
-The processing notebook compares several probability thresholds rather than
-automatically using 0.50. The goal was to explore the trade-off between
-precision, recall, and F1 and improve the result for the positive `Churn`
-class. The final saved threshold is 0.33.
+```mermaid
+flowchart LR
+  A[EDA notebook] --> B[Data cleaning]
+  B --> C[Encoding & scaling]
+  C --> D[Model training]
+  D --> E[Threshold tuning]
+  E --> F[Saved model]
+  F --> G[FastAPI]
+  G --> H[React dashboard]
+```
 
-The API uses embedded numeric-scaling parameters and does not require source or
-processed CSV files to be present in this repository.
+</details>
 
-## Dataset notice
+---
 
-The practice dataset is the "Telco Customer Churn" dataset on Kaggle:
+## Project highlights
 
-https://www.kaggle.com/datasets/blastchar/telco-customer-churn
+| Area | Implementation |
+|---|---|
+| Exploratory analysis | Data quality, distributions, class balance, bivariate relationships |
+| Preprocessing | Cleaning, train/test split, categorical encoding, training-only scaling |
+| Feature engineering | Tenure bands, contract codes, internet/payment indicators, service counts |
+| Model | Logistic regression with validation-based threshold selection |
+| Backend | FastAPI prediction API with Pydantic validation |
+| Frontend | Responsive React/Vite customer intelligence dashboard |
+| Quality | Synthetic-profile unit tests and GitHub Actions CI |
 
-Kaggle states: `Data files © Original Authors`. This repository does not claim
-ownership of the dataset and does not grant a license to redistribute it.
-Dataset CSV files are excluded with `data/` and `*.csv` rules in `.gitignore`.
+---
 
-To reproduce the notebooks, obtain the dataset yourself through Kaggle or run
-`Scripts/DataImport.py`. Review and comply with the dataset terms before
-downloading or using it.
+## Model performance
 
-The model artifact is included for demonstration and is loaded directly by the
-API. It was trained using a practice dataset and should not be used for real
-customer decisions.
+The model was evaluated once on a held-out test partition. Classification
+threshold tuning was performed only on training-validation data.
+
+<div align="center">
+
+| <sub>Metric</sub> | <sub>Result</sub> | <sub>What it means</sub> |
+|:---|---:|---|
+| Threshold | **0.33** | Favors recall over precision |
+| ROC AUC | **0.846** | Strong class ranking ability |
+| Churn precision | **54.9%** | 276 of 503 churn predictions were correct |
+| Churn recall | **73.8%** | 276 of 374 churners were identified |
+| Churn F1 | **0.629** | Balance between precision and recall |
+
+</div>
+
+<details>
+<summary><strong>Why use a 0.33 threshold?</strong></summary>
+
+I tested thresholds from **0.10 to 0.90**, selecting the threshold that
+maximized churn F1 on validation data, with recall used as a tie-breaker.
+
+- Lower thresholds catch more likely churners.
+- Lower thresholds also create more false alarms.
+- The test partition was kept unseen until final evaluation.
+- A real deployment would compare the cost of missing a churner against the
+  cost of contacting a false positive.
+
+</details>
+
+---
+
+## Screenshots
+
+<details open>
+<summary><strong>Dashboard views</strong></summary>
+
+The React interface includes:
+
+- An overview of test-set metrics
+- A prediction breakdown with the confusion matrix
+- A customer-profile form
+- A live churn probability result
+- A detailed model-performance report
+
+</details>
+
+---
+
+## Repository structure
+
+<details open>
+<summary><strong>Explore the folders</strong></summary>
+
+```text
+Assets/             Logo and project branding
+App/                FastAPI app, model service, schemas, and tests
+EDA/                Exploratory data analysis notebook
+PreProcessing/      Data cleaning and preprocessing notebook
+Processing/         Model training and threshold-experiment notebook
+Models/             Saved logistic-regression artifact
+Scripts/            Kaggle dataset download helper
+UI/                 React/Vite dashboard
+.github/workflows/  GitHub Actions CI
+```
+
+</details>
+
+---
 
 ## Run the API
-
-From the repository root:
 
 ```powershell
 python -m venv .venv
@@ -77,51 +136,53 @@ python -m venv .venv
 .\\.venv\\Scripts\\python.exe -m uvicorn App.main:app --reload
 ```
 
-Interactive documentation is available at `http://127.0.0.1:8000/docs`.
+Open **http://127.0.0.1:8000/docs** for the interactive API documentation.
 
-## Run the frontend
-
-From `UI/`:
+## Run the dashboard
 
 ```powershell
+Set-Location UI
 pnpm install
 pnpm run dev
 ```
 
-By default, Vite sends API requests to `http://127.0.0.1:8000`. For separate
-hosting, set `VITE_API_BASE_URL` and configure `CORS_ORIGINS` as described in
-`UI/README.md`.
+The dashboard uses `http://127.0.0.1:8000` by default. For separate hosting,
+set `VITE_API_BASE_URL` and configure `CORS_ORIGINS`.
 
-## Run tests
+<details>
+<summary><strong>Run the tests</strong></summary>
 
 ```powershell
 python -m unittest App/test_model_service.py
 ```
 
-The tests use a synthetic profile and do not read or reproduce dataset rows.
+The tests use a synthetic customer profile and do not read or reproduce
+restricted dataset rows.
 
-## Project structure
+</details>
 
-```text
-App/                 FastAPI service and model-loading code
-EDA/                 Exploratory data analysis notebook
-PreProcessing/       Cleaning and preprocessing notebook
-Processing/          Model training and threshold experiments
-Scripts/             Local Kaggle dataset download helper
-Models/              Saved trained model artifact
-UI/                  React/Vite frontend
-data/                Local-only dataset location
-```
+---
+
+## Dataset notice
+
+The practice dataset is
+[Telco Customer Churn on Kaggle](https://www.kaggle.com/datasets/blastchar/telco-customer-churn).
+
+Kaggle states: `Data files © Original Authors`. This repository does not claim
+ownership of the dataset and does not grant redistribution rights. CSV files
+are intentionally excluded.
+
+To reproduce the notebooks, obtain the dataset directly from Kaggle or run
+[Scripts/DataImport.py](Scripts/DataImport.py). Review and comply with the
+dataset terms before downloading or using it.
+
+---
 
 ## License
 
-The source code is licensed under the
-[PolyForm Noncommercial License 1.0.0](LICENSE). It permits noncommercial use,
-personal study, research, educational use, and making changes for permitted
-purposes. Commercial use requires separate permission from the copyright
-holder.
+The source code is available under the
+[PolyForm Noncommercial License 1.0.0](LICENSE).
 
-This license applies to source code created for this project. It does not apply
-to the Kaggle dataset or data-derived files, which are not distributed in this
-repository. Confirm the dataset terms at the Kaggle source before redistribution
-or reuse.
+- Personal, educational, research, and organizational noncommercial use is permitted.
+- Commercial use requires separate permission from the copyright holder.
+- The license applies to repository source code, not to the original dataset.
